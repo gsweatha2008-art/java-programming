@@ -1,0 +1,9 @@
+public class variable1 {
+    public static void main(String[] args){
+        int age ;
+        age = 26;
+        age = 20;
+        System.out.println(age);
+    }
+    
+}
