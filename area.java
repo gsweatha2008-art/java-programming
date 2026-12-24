@@ -1,33 +1,67 @@
-import java.util.Scanner;
-public class area {
-    static void circle(double r){
-        double area = 3.14*r*r;
-        System.out.println("area of circle:"+area);
+
+class Shape {
+    void calculateArea() {
+        System.out.println("Calculating Area");
     }
-    static void rectangle(double l,double b){
-        double area = l*b;
-        System.out.println("area of rectangle:"+area);
-    }
-    static void square(double a){
-        double area = a*a;
-        System.out.println("area of square:"+area);
+}
+
+class Circle extends Shape {
+    double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
     }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("enter riadus:");
-        double r = sc.nextDouble();
-        System.out.println("enter length:");
-        double l = sc.nextDouble();
-        System.out.println("enter breadth:");
-        double b = sc.nextDouble();
-        System.out.println("enter a :");
-        double a = sc.nextDouble();
-        circle(r);
-        rectangle(l,b);
-        square(a);
-        sc.close();
+    @Override
+    void calculateArea() {
+        double area = 3.14 * radius * radius;
+        System.out.println("Circle Area: " + area);
     }
-    
+}
+
+class Rectangle extends Shape {
+    double length, breadth;
+
+    Rectangle(double length, double breadth) {
+        this.length = length;
+        this.breadth = breadth;
+    }
+
+    @Override
+    void calculateArea() {
+        double area = length * breadth;
+        System.out.println("Rectangle Area: " + area);
+    }
+}
+
+class Triangle extends Shape {
+    double base, height;
+
+    Triangle(double base, double height) {
+        this.base = base;
+        this.height = height;
+    }
+
+    @Override
+    void calculateArea() {
+        double area = 0.5 * base * height;
+        System.out.println("Triangle Area: " + area);
+    }
+}
+
+public class area {
+    public static void main(String[] args) {
+
+        Shape s;
+
+        s = new Circle(7);
+        s.calculateArea();
+
+        s = new Rectangle(10, 5);
+        s.calculateArea();
+
+        s = new Triangle(8, 6);
+        s.calculateArea();
+    }
 }
 
