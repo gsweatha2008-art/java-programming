@@ -1,30 +1,33 @@
 import java.util.Scanner;
-class total {
-    double total;
-    void cal(int m1,int m2,int m3){
-        total = m1+m2+m3;
-        System.out.println("total mark:"+total);
+class InvalidMarksException extends Exception{
+    InvalidMarksException(String message){
+        super(message);
     }
 }
-class average extends total{
-    double avg;
-    void cal(){
-        avg = total/3;
-        System.out.println("avg mark:"+avg);
+public class std {
+    static void mark(int mark) throws InvalidMarksException{
+        if (mark > 100 || mark <= 0){
+            throw new InvalidMarksException("Check and enter valid mark");
+        }
+        else if(mark>35){
+            System.out.println("Pass");
+        }
+        else{
+            System.out.println("Fail");
+        } 
     }
-}
-public class std{
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.println("m1:");
-        int m1 = sc.nextInt();
-        System.out.println("m2:");
-        int m2 = sc.nextInt();
-        System.out.println("m3:");
-        int m3 = sc.nextInt();
-        average a = new average();
-        a.cal(m1, m2, m3);
-        a.cal();
+        System.out.println("enter mark : ");
+        int mark = sc.nextInt();
         sc.close();
+        try{
+            mark(mark);
+        }
+        catch(InvalidMarksException e){
+            System.out.println(e.getMessage());
+        }
     }
 }
+
+
